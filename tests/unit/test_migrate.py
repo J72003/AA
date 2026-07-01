@@ -5,6 +5,7 @@ import pytest
 from auditlens.db.migrate import (
     create_audit_reports_table,
     create_compliance_rules_table,
+    create_eval_runs_table,
 )
 
 
@@ -55,8 +56,29 @@ def test_compliance_rules_table_has_expected_columns_and_types(conn):
     }
 
 
+def test_eval_runs_table_has_expected_columns_and_types(conn):
+    create_eval_runs_table(conn)
+    columns = _columns(conn, "eval_runs")
+    assert columns == {
+        "id": "INTEGER",
+        "run_id": "TEXT",
+        "created_at": "TIMESTAMP",
+        "model_version": "TEXT",
+        "overall_passed": "INTEGER",
+        "suite_results": "TEXT",
+    }
+
+
+def test_eval_runs_enforces_not_null_on_required_fields(conn):
+    create_eval_runs_table(conn)
+    with pytest.raises(sqlite3.IntegrityError):
+        conn.execute("INSERT INTO eval_runs (run_id, overall_passed) VALUES ('r1', 1)")  # missing suite_results
+
+
 def test_migrations_are_idempotent(conn):
     create_audit_reports_table(conn)
     create_audit_reports_table(conn)  # should not raise
     create_compliance_rules_table(conn)
     create_compliance_rules_table(conn)  # should not raise
+    create_eval_runs_table(conn)
+    create_eval_runs_table(conn)  # should not raise
