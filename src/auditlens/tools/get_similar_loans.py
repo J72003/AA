@@ -37,12 +37,12 @@ def get_similar_loans(loan_id: int, n: int = 5, db_path: str = DB_PATH) -> dict:
         return loan
 
     n = max(1, min(20, n))
-    columns = ", ".join(SUMMARY_COLUMNS)
+    columns = ", ".join(SUMMARY_COLUMNS)  # from the module-level constant, not user input
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
     try:
         rows = conn.execute(
-            f"SELECT {columns} FROM loans "
+            f"SELECT {columns} FROM loans "  # noqa: S608
             "WHERE grade IS ? AND purpose IS ? AND loan_id != ? "
             "ORDER BY loan_id LIMIT ?",
             (loan.get("grade"), loan.get("purpose"), loan_id, n),

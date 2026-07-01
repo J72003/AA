@@ -67,9 +67,7 @@ def seed_compliance_rules(db_path: str = "data/auditlens.db") -> int:
     conn = sqlite3.connect(db_path)
     try:
         create_compliance_rules_table(conn)
-        existing = {
-            row[0] for row in conn.execute("SELECT rule_name FROM compliance_rules")
-        }
+        existing = {row[0] for row in conn.execute("SELECT rule_name FROM compliance_rules")}
         to_insert = [r for r in SEED_RULES if r["rule_name"] not in existing]
         conn.executemany(
             "INSERT INTO compliance_rules (rule_name, rule_description, rule_logic, severity) "

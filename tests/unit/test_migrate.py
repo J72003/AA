@@ -72,7 +72,9 @@ def test_eval_runs_table_has_expected_columns_and_types(conn):
 def test_eval_runs_enforces_not_null_on_required_fields(conn):
     create_eval_runs_table(conn)
     with pytest.raises(sqlite3.IntegrityError):
-        conn.execute("INSERT INTO eval_runs (run_id, overall_passed) VALUES ('r1', 1)")  # missing suite_results
+        conn.execute(
+            "INSERT INTO eval_runs (run_id, overall_passed) VALUES ('r1', 1)"
+        )  # missing suite_results
 
 
 def test_migrations_are_idempotent(conn):

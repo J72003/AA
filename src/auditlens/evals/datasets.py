@@ -24,14 +24,14 @@ def _expected_tier(loan_status: str) -> str | None:
 
 def _fetch(conn: sqlite3.Connection, statuses: tuple, limit: int) -> list[dict]:
     placeholders = ", ".join("?" for _ in statuses)
+    # `placeholders` is only `?` markers; all values are bound as parameters.
     rows = conn.execute(
-        f"SELECT loan_id, loan_status FROM loans WHERE loan_status IN ({placeholders}) "
+        f"SELECT loan_id, loan_status FROM loans WHERE loan_status IN ({placeholders}) "  # noqa: S608
         "ORDER BY loan_id LIMIT ?",
         (*statuses, limit),
     ).fetchall()
     return [
-        {"loan_id": r[0], "loan_status": r[1], "expected_tier": _expected_tier(r[1])}
-        for r in rows
+        {"loan_id": r[0], "loan_status": r[1], "expected_tier": _expected_tier(r[1])} for r in rows
     ]
 
 
@@ -46,9 +46,9 @@ def build_capability_set(db_path: str = DB_PATH, size: int = 30) -> list[dict]:
         conn.close()
     # Interleave so a truncated run still covers both classes.
     labeled = []
-    for g, b in zip(good, bad):
+    for g, b in zip(good, bad, strict=False):
         labeled.append(g)
         labeled.append(b)
-    leftover = good[len(bad):] + bad[len(good):]
+    leftover = good[len(bad) :] + bad[len(good) :]
     labeled.extend(leftover)
     return labeled

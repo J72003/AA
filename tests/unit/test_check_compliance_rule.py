@@ -18,8 +18,8 @@ def db_path(tmp_path):
         VALUES (?, ?, ?, ?, ?, ?)
         """,
         [
-            (1, 10000, 50000, 30.0, "B", 0),   # passes max_dti (30 <= 45)
-            (2, 10000, 50000, 50.0, "B", 0),   # fails max_dti (50 > 45)
+            (1, 10000, 50000, 30.0, "B", 0),  # passes max_dti (30 <= 45)
+            (2, 10000, 50000, 50.0, "B", 0),  # fails max_dti (50 > 45)
         ],
     )
     conn.commit()

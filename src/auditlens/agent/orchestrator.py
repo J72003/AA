@@ -101,9 +101,7 @@ def run_audit(
         messages.append({"role": "assistant", "content": response.content})
 
         if response.stop_reason == "tool_use":
-            tool_results, final_report = _handle_tool_use(
-                response, loan_id, db_path, trace
-            )
+            tool_results, final_report = _handle_tool_use(response, loan_id, db_path, trace)
             messages.append({"role": "user", "content": tool_results})
             if final_report is not None:
                 return AuditRunResult(
@@ -132,13 +130,21 @@ def run_audit(
                 token_budget=token_budget,
             )
             return _incomplete(
-                loan_id, model, iteration, total_tokens, trace,
+                loan_id,
+                model,
+                iteration,
+                total_tokens,
+                trace,
                 reason=f"token budget of {token_budget} exceeded",
             )
 
     logger.warning("audit_iteration_cap_reached", loan_id=loan_id, iterations=max_iterations)
     return _incomplete(
-        loan_id, model, max_iterations, total_tokens, trace,
+        loan_id,
+        model,
+        max_iterations,
+        total_tokens,
+        trace,
         reason=f"iteration cap of {max_iterations} reached without a verdict",
     )
 

@@ -12,18 +12,26 @@ import json
 from auditlens.agent.schemas import AuditReport
 from auditlens.tools.calculate_risk_score import (
     TOOL_SCHEMA as RISK_SCHEMA,
+)
+from auditlens.tools.calculate_risk_score import (
     calculate_risk_score,
 )
 from auditlens.tools.check_compliance_rule import (
     TOOL_SCHEMA as COMPLIANCE_SCHEMA,
+)
+from auditlens.tools.check_compliance_rule import (
     check_compliance_rule,
 )
 from auditlens.tools.get_similar_loans import (
     TOOL_SCHEMA as SIMILAR_SCHEMA,
+)
+from auditlens.tools.get_similar_loans import (
     get_similar_loans,
 )
 from auditlens.tools.query_loan_data import (
     TOOL_SCHEMA as QUERY_SCHEMA,
+)
+from auditlens.tools.query_loan_data import (
     query_loan_data,
 )
 

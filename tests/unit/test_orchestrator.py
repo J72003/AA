@@ -63,10 +63,12 @@ VALID_REPORT = {
 
 
 def test_run_audit_happy_path_calls_tool_before_verdict(db_path):
-    client = FakeClient([
-        _response([_tool_use_block("t1", "query_loan_data", {"loan_id": 1})], "tool_use"),
-        _response([_tool_use_block("t2", SUBMIT_TOOL_NAME, VALID_REPORT)], "tool_use"),
-    ])
+    client = FakeClient(
+        [
+            _response([_tool_use_block("t1", "query_loan_data", {"loan_id": 1})], "tool_use"),
+            _response([_tool_use_block("t2", SUBMIT_TOOL_NAME, VALID_REPORT)], "tool_use"),
+        ]
+    )
 
     result = run_audit(1, client=client, db_path=db_path)
 
@@ -81,13 +83,20 @@ def test_run_audit_happy_path_calls_tool_before_verdict(db_path):
 
 
 def test_run_audit_retries_on_invalid_report(db_path):
-    bad_report = {"loan_id": 1, "risk_tier": "NOT_A_TIER", "flags": [], "evidence": [],
-                  "agent_reasoning_summary": "x"}
-    client = FakeClient([
-        _response([_tool_use_block("t1", "query_loan_data", {"loan_id": 1})], "tool_use"),
-        _response([_tool_use_block("t2", SUBMIT_TOOL_NAME, bad_report)], "tool_use"),
-        _response([_tool_use_block("t3", SUBMIT_TOOL_NAME, VALID_REPORT)], "tool_use"),
-    ])
+    bad_report = {
+        "loan_id": 1,
+        "risk_tier": "NOT_A_TIER",
+        "flags": [],
+        "evidence": [],
+        "agent_reasoning_summary": "x",
+    }
+    client = FakeClient(
+        [
+            _response([_tool_use_block("t1", "query_loan_data", {"loan_id": 1})], "tool_use"),
+            _response([_tool_use_block("t2", SUBMIT_TOOL_NAME, bad_report)], "tool_use"),
+            _response([_tool_use_block("t3", SUBMIT_TOOL_NAME, VALID_REPORT)], "tool_use"),
+        ]
+    )
 
     result = run_audit(1, client=client, db_path=db_path)
 
@@ -135,10 +144,12 @@ def test_run_audit_stops_at_token_budget(db_path):
 
 
 def test_run_audit_nudges_when_agent_ends_without_submitting(db_path):
-    client = FakeClient([
-        _response([SimpleNamespace(type="text", text="I think it's fine.")], "end_turn"),
-        _response([_tool_use_block("t2", SUBMIT_TOOL_NAME, VALID_REPORT)], "tool_use"),
-    ])
+    client = FakeClient(
+        [
+            _response([SimpleNamespace(type="text", text="I think it's fine.")], "end_turn"),
+            _response([_tool_use_block("t2", SUBMIT_TOOL_NAME, VALID_REPORT)], "tool_use"),
+        ]
+    )
 
     result = run_audit(1, client=client, db_path=db_path)
 

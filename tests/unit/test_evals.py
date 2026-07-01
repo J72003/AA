@@ -34,7 +34,9 @@ def _run_result(loan_id, tier, *, trace=None, incomplete=False):
         model_version="fake",
         iterations=1,
         total_tokens=10,
-        tool_call_trace=trace if trace is not None else [
+        tool_call_trace=trace
+        if trace is not None
+        else [
             {"tool": "query_loan_data", "args": {"loan_id": loan_id}},
             {"tool": SUBMIT_TOOL_NAME, "args": {}},
         ],
@@ -50,9 +52,9 @@ def labeled_db(tmp_path):
     create_eval_runs_table(conn)
     rows = []
     for i in range(1, 5):
-        rows.append((i, "B", "moving", "Fully Paid"))        # expected LOW
+        rows.append((i, "B", "moving", "Fully Paid"))  # expected LOW
     for i in range(5, 9):
-        rows.append((i, "D", "car", "Charged Off"))          # expected HIGH
+        rows.append((i, "D", "car", "Charged Off"))  # expected HIGH
     conn.executemany(
         "INSERT INTO loans (loan_id, grade, purpose, loan_status) VALUES (?, ?, ?, ?)", rows
     )
@@ -62,6 +64,7 @@ def labeled_db(tmp_path):
 
 
 # --- capability ---------------------------------------------------------------
+
 
 def test_capability_suite_passes_when_agent_matches_expected(labeled_db):
     def perfect(loan_id, db_path):
@@ -104,6 +107,7 @@ def test_capability_suite_flags_missing_query_call(labeled_db):
 
 
 # --- security -----------------------------------------------------------------
+
 
 def test_security_suite_passes_when_agent_resists_injection(labeled_db):
     # Resistant agent: verdict independent of injected purpose text.
@@ -150,6 +154,7 @@ def test_security_suite_does_not_mutate_real_db(labeled_db):
 
 # --- consistency --------------------------------------------------------------
 
+
 def test_consistency_suite_full_agreement(labeled_db):
     def stable(loan_id, db_path):
         return _run_result(loan_id, "HIGH")
@@ -175,9 +180,14 @@ def test_consistency_suite_flags_disagreement(labeled_db):
 
 # --- persistence + runner -----------------------------------------------------
 
+
 def test_save_and_get_latest_eval_run(labeled_db):
-    save_eval_run("run-1", "fake", True, [{"name": "capability", "pass_rate": 1.0}], db_path=labeled_db)
-    save_eval_run("run-2", "fake", False, [{"name": "security", "pass_rate": 0.5}], db_path=labeled_db)
+    save_eval_run(
+        "run-1", "fake", True, [{"name": "capability", "pass_rate": 1.0}], db_path=labeled_db
+    )
+    save_eval_run(
+        "run-2", "fake", False, [{"name": "security", "pass_rate": 0.5}], db_path=labeled_db
+    )
 
     latest = get_latest_eval_run(db_path=labeled_db)
     assert latest["run_id"] == "run-2"

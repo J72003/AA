@@ -16,9 +16,9 @@ def db_path(tmp_path):
         "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
         [
             (1, 10000, 12.0, 20.0, 40.0, "Current", "B", "moving"),
-            (2, 12000, 13.0, 22.0, 45.0, "Current", "B", "moving"),   # similar
-            (3, 8000, 11.0, 18.0, 30.0, "Current", "B", "moving"),    # similar
-            (4, 5000, 9.0, 15.0, 25.0, "Current", "A", "car"),        # different grade+purpose
+            (2, 12000, 13.0, 22.0, 45.0, "Current", "B", "moving"),  # similar
+            (3, 8000, 11.0, 18.0, 30.0, "Current", "B", "moving"),  # similar
+            (4, 5000, 9.0, 15.0, 25.0, "Current", "A", "car"),  # different grade+purpose
         ],
     )
     conn.commit()

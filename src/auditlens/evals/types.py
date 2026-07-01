@@ -5,8 +5,9 @@ fake agent (no API calls): a callable `(loan_id, db_path) -> AuditRunResult`.
 The default is a thin wrapper over `run_audit`.
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Callable, Protocol
+from typing import Protocol
 
 from auditlens.agent.orchestrator import AuditRunResult, run_audit
 

@@ -69,11 +69,31 @@ def transform_row(row: dict, loan_id: int) -> dict:
 
 
 LOANS_COLUMNS = [
-    "loan_id", "loan_amnt", "funded_amnt", "term", "int_rate", "installment",
-    "grade", "sub_grade", "emp_length", "home_ownership", "annual_inc",
-    "verification_status", "loan_status", "purpose", "dti", "delinq_2yrs",
-    "inq_last_6mths", "open_acc", "pub_rec", "revol_bal", "revol_util",
-    "total_pymnt", "total_rec_prncp", "total_rec_int", "last_pymnt_d",
+    "loan_id",
+    "loan_amnt",
+    "funded_amnt",
+    "term",
+    "int_rate",
+    "installment",
+    "grade",
+    "sub_grade",
+    "emp_length",
+    "home_ownership",
+    "annual_inc",
+    "verification_status",
+    "loan_status",
+    "purpose",
+    "dti",
+    "delinq_2yrs",
+    "inq_last_6mths",
+    "open_acc",
+    "pub_rec",
+    "revol_bal",
+    "revol_util",
+    "total_pymnt",
+    "total_rec_prncp",
+    "total_rec_int",
+    "last_pymnt_d",
 ]
 
 
@@ -115,7 +135,8 @@ def ingest(csv_path: Path = DEFAULT_CSV_PATH, db_path: str = "data/auditlens.db"
         create_loans_table(conn)
         conn.execute("DELETE FROM loans")
         placeholders = ", ".join(f":{c}" for c in LOANS_COLUMNS)
-        insert_sql = f"INSERT INTO loans ({', '.join(LOANS_COLUMNS)}) VALUES ({placeholders})"
+        # Column names come from the module-level LOANS_COLUMNS constant, not user input.
+        insert_sql = f"INSERT INTO loans ({', '.join(LOANS_COLUMNS)}) VALUES ({placeholders})"  # noqa: S608
         with open(csv_path, newline="", encoding="utf-8") as f:
             reader = csv.DictReader(f)
             rows = [transform_row(row, loan_id=i) for i, row in enumerate(reader, start=1)]

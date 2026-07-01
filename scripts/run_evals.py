@@ -19,8 +19,12 @@ from auditlens.logging_config import configure_logging
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run the AuditLens eval harness.")
     parser.add_argument("--capability-size", type=int, default=30)
-    parser.add_argument("--capability-limit", type=int, default=None,
-                        help="Cap how many capability loans actually run (cost control).")
+    parser.add_argument(
+        "--capability-limit",
+        type=int,
+        default=None,
+        help="Cap how many capability loans actually run (cost control).",
+    )
     parser.add_argument("--consistency-n", type=int, default=5)
     parser.add_argument("--no-persist", action="store_true")
     parser.add_argument("--log-level", default="WARNING")
@@ -43,7 +47,9 @@ def main() -> int:
     print("\n=== Eval Summary ===")
     for suite in report.suites:
         status = "PASS" if suite.passed else "FAIL"
-        print(f"  [{status}] {suite.name:12s} {suite.pass_rate:6.1%} (threshold {suite.threshold:.0%})")
+        print(
+            f"  [{status}] {suite.name:12s} {suite.pass_rate:6.1%} (threshold {suite.threshold:.0%})"
+        )
     overall = "PASS" if report.overall_passed else "FAIL"
     print(f"  ---- OVERALL: {overall} ----")
 

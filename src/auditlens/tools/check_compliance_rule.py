@@ -76,9 +76,7 @@ def _get_rule(rule_id: int, db_path: str) -> dict | None:
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
     try:
-        row = conn.execute(
-            "SELECT * FROM compliance_rules WHERE id = ?", (rule_id,)
-        ).fetchone()
+        row = conn.execute("SELECT * FROM compliance_rules WHERE id = ?", (rule_id,)).fetchone()
     finally:
         conn.close()
     return dict(row) if row else None

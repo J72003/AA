@@ -1,3 +1,19 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = ["E501"]  # line length handled by formatter, not enforced hard
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # asserts are expected in tests
+"scripts/**" = ["S101"]
+# FastAPI uses Depends()/Header() in argument defaults by design; ADMIN_TOKEN_ENV
+# is the *name* of an env var, not a secret value.
+"src/auditlens/api/*" = ["B008", "S105"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
