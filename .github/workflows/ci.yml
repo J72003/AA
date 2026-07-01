@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt ruff
+          pip install -e .
+
+      - name: Lint (ruff)
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Unit tests + coverage (>= 80% on non-agent code)
+        # Unit tests use temp DBs and a fake Anthropic client, so no API key or
+        # dataset is needed. The eval-harness machinery is covered here via mocks.
+        run: |
+          pytest tests/ -q --cov=auditlens --cov-report=term-missing --cov-fail-under=80
+
+  # Optional, cost-incurring live eval — run manually, not on every push.
+  live-evals:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+      - name: Bootstrap data + DB
+        run: python scripts/bootstrap_db.py
+      - name: Run quick eval suite (live)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/run_evals.py --capability-limit 4 --consistency-n 3

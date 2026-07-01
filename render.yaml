@@ -1,0 +1,18 @@
+# Render blueprint for AuditLens (https://render.com).
+# Deploy: push this repo to GitHub, then in Render "New +" -> "Blueprint" and
+# point it at the repo. Set ANTHROPIC_API_KEY in the dashboard (sync: false
+# keeps it out of source control).
+services:
+  - type: web
+    name: auditlens
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: AUDITLENS_MODEL
+        value: claude-opus-4-8
+      # Optional: enables the dev-only POST /evals/run endpoint.
+      - key: AUDITLENS_ADMIN_TOKEN
+        sync: false
