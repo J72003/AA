@@ -5,3 +5,8 @@ testpaths = ["tests"]
 [tool.coverage.run]
 source = ["src/auditlens"]
 omit = ["src/auditlens/agent/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "if __name__ == .__main__.:",
+]
