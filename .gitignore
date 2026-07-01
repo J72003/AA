@@ -11,3 +11,5 @@ data/*.csv
 data/*.db
 data/*.sqlite
 !data/.gitkeep
+.claude/
+.ruff_cache/
