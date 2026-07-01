@@ -10,6 +10,13 @@ tools to query a real lending dataset, and produces a structured, evidence-backe
 audit report per loan — validated by a three-suite eval harness that runs like a
 test suite.
 
+**Live demo:** _not yet deployed — see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)._
+<!-- After deploying to Render, put the URL here, e.g.:
+     Live demo: https://auditlens.onrender.com/docs -->
+
+📄 [PRD](docs/PRD.md) · [Sprint history & commit map](docs/sprint-history.md) ·
+[Design notes](docs/design-notes.md) · [Standup log](docs/standup-log.md)
+
 ## Architecture
 
 ```
@@ -60,6 +67,22 @@ python scripts/run_audit.py 1
 | POST | `/evals/run` | Trigger evals (dev only; requires `X-Admin-Token`) |
 
 Interactive OpenAPI docs render at `/docs`.
+
+Example `POST /audit/{loan_id}` response:
+
+```json
+{
+  "loan_id": 3,
+  "incomplete": false,
+  "risk_tier": "LOW",
+  "flags": [],
+  "evidence": ["score=25, tier=LOW", "dti=21.15 (rule1 passed, <=45)", "..."],
+  "agent_reasoning_summary": "Small $2,000 grade-D loan passing all applicable rules; deterministic score 25 (LOW).",
+  "model_version": "claude-opus-4-8",
+  "iterations": 3,
+  "total_tokens": 9971
+}
+```
 
 ## Eval harness
 
