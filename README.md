@@ -1,7 +1,6 @@
 # AuditLens
 
-<!-- Replace OWNER/REPO once this repo is pushed to GitHub so the badge renders. -->
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+[![CI](https://github.com/J72003/AA/actions/workflows/ci.yml/badge.svg)](https://github.com/J72003/AA/actions/workflows/ci.yml)
 
 **A Claude-native loan-audit agent.** AuditLens audits consumer loan records for
 risk signals, policy violations, and data-quality anomalies. It wraps the raw
